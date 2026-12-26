@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Magic Bite Papad Ghar | Online Store</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#fffaf2;color:#30221d}
+:root{--wine:#742d32;--gold:#d99b35}
+.btn{background:var(--wine);color:white;padding:11px 16px;border-radius:12px;font-weight:650}
+.field{width:100%;border:1px solid #e7d9c9;border-radius:11px;padding:11px;background:white}
+.card{background:white;border:1px solid #eee2d5;border-radius:18px;overflow:hidden}
+</style>
+</head>
+<body>
+<header class="sticky top-0 z-20 bg-white/95 border-b border-orange-100">
+ <div class="max-w-6xl mx-auto p-4 flex justify-between items-center gap-3">
+  <a href="#" class="font-black text-xl text-[#742d32]">Magic Bite <span class="text-amber-600">Papad Ghar</span></a>
+  <div class="flex gap-2"><button class="btn" onclick="showCart()">Cart <span id="cartCount">0</span></button><button class="border rounded-xl px-3" onclick="showAdmin()">Admin</button></div>
+ </div>
+</header>
+<section class="bg-gradient-to-r from-[#542329] to-[#8d4140] text-white">
+ <div class="max-w-6xl mx-auto px-5 py-12">
+  <p class="text-amber-200 font-semibold">HOMEMADE GOODNESS • MADE WITH CARE</p>
+  <h1 class="text-4xl sm:text-5xl font-black mt-3">Welcome to Magic Bite Papad Ghar</h1>
+  <p class="mt-3 text-orange-100">Shop your favourites. Order online. Enjoy at home.</p>
+  <div class="flex flex-wrap gap-3 mt-6"><a class="bg-white text-[#742d32] rounded-xl px-5 py-3 font-bold" href="#shop">Explore Store</a><a class="bg-green-600 rounded-xl px-5 py-3 font-bold" target="_blank" href="https://wa.me/918149900021">WhatsApp Us</a></div>
+ </div>
+</section>
+<main class="max-w-6xl mx-auto px-4 py-9">
+ <section id="shop">
+  <div class="flex flex-wrap justify-between items-end gap-3"><div><h2 class="text-3xl font-extrabold">Our Products</h2><p class="text-stone-600 mt-1">Products are updated directly by our store.</p></div><input id="search" class="field max-w-xs" placeholder="Search products..." oninput="renderProducts()"></div>
+  <div id="products" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-6"></div>
+  <p id="empty" class="text-center text-stone-500 py-12">Our product catalogue is being updated. Please check back soon.</p>
+ </section>
+ <section class="grid md:grid-cols-2 gap-5 mt-12">
+  <div class="card p-6"><h2 class="text-xl font-bold">Delivery information</h2><p class="mt-3">Orders of <b>₹500 or more</b>: <span class="text-green-700 font-bold">FREE delivery</span></p><p class="mt-2">Orders below ₹500: <b>₹50 delivery charge</b></p></div>
+  <div class="card p-6"><h2 class="text-xl font-bold">Payment options</h2><p class="mt-3">UPI: <b>9373640879@upi</b></p><p class="mt-2">Cash on Delivery (COD) is also available.</p></div>
+ </section>
+ <section class="card p-6 mt-5"><h2 class="text-xl font-bold">Contact & Visit</h2><p class="mt-2">Phone / WhatsApp: <a class="text-[#742d32] font-bold" href="tel:8149900021">8149900021</a></p><p class="mt-1">Dange Galli, Manik Chouk, Ahilyanagar, Maharashtra</p><a class="inline-block mt-3 text-[#742d32] underline" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Dange+Galli+Manik+Chouk+Ahilyanagar">Get directions</a></section>
+</main>
+<footer class="bg-[#542329] text-white text-center p-6 mt-10">© <span id="year"></span> Magic Bite Papad Ghar. All rights reserved.</footer>
+
+<div id="cartModal" class="hidden fixed inset-0 z-40 bg-black/50 p-3 overflow-auto"><div class="bg-white max-w-xl mx-auto mt-8 rounded-2xl p-5">
+ <div class="flex justify-between"><h2 class="text-2xl font-bold">Your Cart</h2><button onclick="hide('cartModal')">✕</button></div><div id="cartItems" class="my-4"></div><div id="totals" class="border-t pt-3"></div>
+ <form id="checkout" class="space-y-3 mt-4"><h3 class="font-bold">Delivery details</h3><input class="field" name="customer_name" placeholder="Full name" required><input class="field" name="phone" placeholder="10-digit phone number" required><textarea class="field" name="address" placeholder="Full delivery address" required></textarea><select class="field" name="payment_method"><option value="UPI">UPI</option><option value="COD">Cash on Delivery</option></select><button class="btn w-full" type="submit">Place Order</button></form>
+ <p class="text-xs text-stone-500 mt-3">For UPI orders, pay using 9373640879@upi. Payment will be confirmed by the store.</p>
+ </div></div>
+
+<div id="adminModal" class="hidden fixed inset-0 z-50 bg-black/60 p-3 overflow-auto"><div class="bg-white max-w-4xl mx-auto my-6 rounded-2xl p-5">
+ <div class="flex justify-between items-center"><h2 class="text-2xl font-black">Store Admin</h2><button onclick="hide('adminModal')">✕</button></div>
+ <div id="loginPanel" class="max-w-md mx-auto py-6"><p class="text-stone-600 mb-4">Sign in with your authorized Supabase admin account.</p><form id="loginForm" class="space-y-3"><input class="field" name="email" type="email" placeholder="Admin email" required><input class="field" name="password" type="password" placeholder="Admin password" required><button class="btn w-full">Sign in</button></form></div>
+ <div id="dashboard" class="hidden mt-5">
+  <div class="flex flex-wrap gap-2 justify-between items-center"><p class="font-semibold">Manage products and orders</p><button class="border rounded-xl px-3 py-2" onclick="logout()">Sign out</button></div>
+  <div class="grid md:grid-cols-2 gap-6 mt-5">
+   <section><h3 class="text-xl font-bold mb-3">Add / Edit Product</h3><form id="productForm" class="space-y-3">
+    <input type="hidden" name="id"><input class="field" name="name" placeholder="Product name" required><textarea class="field" name="description" placeholder="Description"></textarea>
+    <div class="grid grid-cols-2 gap-2"><input class="field" name="price" type="number" min="0" step="0.01" placeholder="Price ₹" required><input class="field" name="category" placeholder="Category"></div>
+    <div class="grid grid-cols-2 gap-2"><input class="field" name="stock" type="number" min="0" placeholder="Stock quantity"><select class="field" name="is_active"><option value="true">Visible in store</option><option value="false">Hidden</option></select></div>
+    <label class="block text-sm font-semibold">Product photo<input class="field mt-1" name="photo" type="file" accept="image/*"></label>
+    <button class="btn w-full">Save Product</button><button type="button" class="w-full border rounded-xl py-2" onclick="resetProductForm()">Clear form</button>
+   </form><h3 class="text-xl font-bold mt-7 mb-2">Existing products</h3><div id="adminProducts" class="space-y-2"></div></section>
+   <section><h3 class="text-xl font-bold mb-3">Customer Orders</h3><div id="orders" class="space-y-3"></div></section>
+  </div>
+ </div>
+</div></div>
+<div id="notice" class="fixed bottom-4 left-1/2 -translate-x-1/2 bg-stone-900 text-white rounded-xl px-4 py-3 hidden z-[60] max-w-[90%]"></div>
+<script>
+/* Public project URL and publishable/anon key go here. Never put a Supabase service_role or secret key in browser code. */
+const SUPABASE_URL = "https://iuzoxodizkputahwzwjb.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_NLZzZ_EgJrYHEtkSFzR7xQ_5GoUawFP";
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+let products=[], cart=[];
+const money=n=>"₹"+Number(n||0).toFixed(2);
+function note(s){let n=document.getElementById('notice');n.textContent=s;n.classList.remove('hidden');setTimeout(()=>n.classList.add('hidden'),3200)}
+function hide(id){document.getElementById(id).classList.add('hidden')}
+function showCart(){renderCart();document.getElementById('cartModal').classList.remove('hidden')}
+function showAdmin(){document.getElementById('adminModal').classList.remove('hidden');refreshAdmin()}
+async function loadProducts(){let {data,error}=await db.from('products').select('*').eq('is_active',true).order('created_at',{ascending:false});if(error){note('Could not load products. Check Supabase setup.');return}products=data||[];renderProducts()}
+function renderProducts(){let q=document.getElementById('search').value.toLowerCase(),list=products.filter(p=>(p.name+' '+(p.description||'')+' '+(p.category||'')).toLowerCase().includes(q));document.getElementById('empty').classList.toggle('hidden',list.length>0);document.getElementById('products').innerHTML=list.map(p=>`<article class="card"><img src="${esc(p.image_url||'https://placehold.co/600x400/f8eee2/742d32?text=Magic+Bite')}" alt="" class="w-full h-48 object-cover"><div class="p-4"><p class="text-xs text-amber-700 font-bold">${esc(p.category||'')}</p><h3 class="text-lg font-bold">${esc(p.name)}</h3><p class="text-sm text-stone-600 mt-1">${esc(p.description||'')}</p><div class="flex justify-between items-center mt-4"><b class="text-xl">${money(p.price)}</b><button class="btn" onclick="addCart('${p.id}')">Add to cart</button></div></div></article>`).join('')}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function addCart(id){let p=products.find(x=>x.id===id);if(!p)return;let x=cart.find(x=>x.id===id);x?x.qty++:cart.push({...p,qty:1});document.getElementById('cartCount').textContent=cart.reduce((a,x)=>a+x.qty,0);note('Added to cart')}
+function renderCart(){let box=document.getElementById('cartItems');box.innerHTML=cart.length?cart.map(p=>`<div class="flex justify-between gap-3 py-2 border-b"><div><b>${esc(p.name)}</b><p>${money(p.price)} × ${p.qty}</p></div><div class="flex items-center gap-2"><button onclick="changeQty('${p.id}',-1)">−</button>${p.qty}<button onclick="changeQty('${p.id}',1)">+</button></div></div>`).join(''):'<p>Your cart is empty.</p>';let sub=cart.reduce((a,p)=>a+p.price*p.qty,0),delivery=sub===0||sub>=500?0:50;document.getElementById('totals').innerHTML=`<p>Subtotal: <b class="float-right">${money(sub)}</b></p><p class="mt-1">Delivery: <b class="float-right">${delivery?money(delivery):'FREE'}</b></p><p class="text-lg font-black mt-2">Total: <b class="float-right">${money(sub+delivery)}</b></p>`}
+function changeQty(id,d){let p=cart.find(x=>x.id===id);if(p)p.qty+=d;cart=cart.filter(x=>x.qty>0);document.getElementById('cartCount').textContent=cart.reduce((a,x)=>a+x.qty,0);renderCart()}
+document.getElementById('checkout').onsubmit=async e=>{e.preventDefault();if(!cart.length){note('Your cart is empty');return}let f=new FormData(e.target),subtotal=cart.reduce((a,p)=>a+p.price*p.qty,0),delivery=subtotal>=500?0:50,items=cart.map(p=>({product_id:p.id,name:p.name,price:p.price,quantity:p.qty}));let payload={customer_name:f.get('customer_name'),phone:f.get('phone'),address:f.get('address'),payment_method:f.get('payment_method'),payment_status:'Pending',order_status:'New',items,subtotal,delivery_charge:delivery,total:subtotal+delivery};let {error}=await db.from('orders').insert(payload);if(error){note('Order failed: '+error.message);return}cart=[];document.getElementById('cartCount').textContent='0';e.target.reset();hide('cartModal');note('Order placed! Store will contact you to confirm.');};
+document.getElementById('loginForm').onsubmit=async e=>{e.preventDefault();let f=new FormData(e.target),{error}=await db.auth.signInWithPassword({email:f.get('email'),password:f.get('password')});if(error){note(error.message);return}await refreshAdmin()};
+async function refreshAdmin(){let {data:{session}}=await db.auth.getSession();let logged=!!session;document.getElementById('loginPanel').classList.toggle('hidden',logged);document.getElementById('dashboard').classList.toggle('hidden',!logged);if(logged){await loadAdminProducts();await loadOrders()}}
+async function logout(){await db.auth.signOut();refreshAdmin()}
+async function isAdmin(){let {data:{user}}=await db.auth.getUser();if(!user)return false;let {data,error}=await db.from('user_roles').select('role').eq('user_id',user.id).maybeSingle();return !error&&data?.role==='admin'}
+async function loadAdminProducts(){if(!await isAdmin()){note('This account is not authorized as an admin.');await logout();return}let {data,error}=await db.from('products').select('*').order('created_at',{ascending:false});if(error){note(error.message);return}document.getElementById('adminProducts').innerHTML=(data||[]).map(p=>`<div class="border rounded-xl p-3 flex justify-between gap-2"><div><b>${esc(p.name)}</b><p class="text-sm">${money(p.price)} • ${p.is_active?'Visible':'Hidden'}</p></div><div class="flex gap-2"><button class="underline" onclick="editProduct('${p.id}')">Edit</button><button class="text-red-700 underline" onclick="deleteProduct('${p.id}')">Delete</button></div></div>`).join('')||'No products added yet.';window.adminProductData=data||[]}
+async function loadOrders(){let {data,error}=await db.from('orders').select('*').order('created_at',{ascending:false}).limit(100);if(error){note(error.message);return}document.getElementById('orders').innerHTML=(data||[]).map(o=>`<div class="border rounded-xl p-3"><b>${esc(o.customer_name)}</b> • ${money(o.total)}<p class="text-sm">${esc(o.phone)} · ${esc(o.address)}</p><p class="text-sm mt-1">${esc(o.payment_method)} / ${esc(o.payment_status)} · ${new Date(o.created_at).toLocaleString()}</p><p class="text-xs mt-1">${(o.items||[]).map(i=>esc(i.name)+' × '+i.quantity).join(', ')}</p><div class="flex gap-2 mt-2"><select id="status-${o.id}" class="field"><option ${o.order_status==='New'?'selected':''}>New</option><option ${o.order_status==='Confirmed'?'selected':''}>Confirmed</option><option ${o.order_status==='Dispatched'?'selected':''}>Dispatched</option><option ${o.order_status==='Delivered'?'selected':''}>Delivered</option><option ${o.order_status==='Cancelled'?'selected':''}>Cancelled</option></select><button class="border rounded-xl px-3" onclick="updateOrder('${o.id}')">Update</button></div></div>`).join('')||'No orders yet.'}
+async function updateOrder(id){let status=document.getElementById('status-'+id).value,{error}=await db.from('orders').update({order_status:status}).eq('id',id);note(error?error.message:'Order status updated');if(!error)loadOrders()}
+function resetProductForm(){document.getElementById('productForm').reset();document.querySelector('#productForm [name=id]').value=''}
+function editProduct(id){let p=window.adminProductData.find(x=>x.id===id),f=document.getElementById('productForm');for(let k of ['id','name','description','price','category','stock','is_active'])f.elements[k].value=p[k]??'';f.scrollIntoView({behavior:'smooth'})}
+document.getElementById('productForm').onsubmit=async e=>{e.preventDefault();if(!await isAdmin()){note('Admin permission required');return}let f=e.target,fd=new FormData(f),id=fd.get('id'),image_url=null,file=f.elements.photo.files[0];if(file){let path=crypto.randomUUID()+'-'+file.name.replace(/[^a-zA-Z0-9._-]/g,'_'),{error}=await db.storage.from('product-photos').upload(path,file,{upsert:false});if(error){note('Photo upload failed: '+error.message);return}image_url=db.storage.from('product-photos').getPublicUrl(path).data.publicUrl}let payload={name:fd.get('name'),description:fd.get('description'),price:Number(fd.get('price')),category:fd.get('category'),stock:Number(fd.get('stock')||0),is_active:fd.get('is_active')==='true'};if(image_url)payload.image_url=image_url;let result=id?await db.from('products').update(payload).eq('id',id):await db.from('products').insert(payload);if(result.error){note(result.error.message);return}note('Product saved');resetProductForm();await loadAdminProducts();await loadProducts()};
+async function deleteProduct(id){if(!confirm('Delete this product?'))return;let {error}=await db.from('products').delete().eq('id',id);note(error?error.message:'Product deleted');if(!error){await loadAdminProducts();await loadProducts()}}
+document.getElementById('year').textContent=new Date().getFullYear();
+db.auth.onAuthStateChange(()=>setTimeout(refreshAdmin,0));
+if(!SUPABASE_URL.includes('YOUR-PROJECT'))loadProducts();else document.getElementById('empty').textContent='Connect your Supabase project to publish the product catalogue.';
+</script>
+</body></html>
